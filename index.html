@@ -6,159 +6,78 @@
 <style>
 :root{--bg:#f4f7f8;--panel:#fff;--ink:#263238;--muted:#66747b;--accent:#356a7a;--soft:#eaf2f4;--line:#d8e3e6;--good:#286a45;--bad:#963c3c;--hint:#725c18}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(#f7fafb,#edf3f5);color:var(--ink);min-height:100vh}
-.wrap{max-width:900px;margin:auto;padding:18px}.hero,.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}.hero{margin-bottom:14px}
+.wrap{max-width:920px;margin:auto;padding:18px}.hero,.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}.hero{margin-bottom:14px}
 h1{margin:0 0 7px;font-size:clamp(27px,5vw,42px)}h2{margin-top:0}.muted{color:var(--muted);line-height:1.55}.small{font-size:13px;color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}.stat{background:var(--soft);border-radius:14px;padding:10px;text-align:center}.stat b{display:block;font-size:21px}
 .progress{height:9px;background:#e1eaec;border-radius:99px;overflow:hidden;margin-top:12px}.bar{height:100%;background:var(--accent);width:0;transition:.3s}
 .level,.tag{display:inline-block;background:var(--soft);color:var(--accent);font-weight:800;padding:7px 11px;border-radius:999px;margin:0 5px 8px 0}.tag{font-size:13px}
 .original,.source{font-size:20px;line-height:1.55;background:#f7fafb;border-left:4px solid var(--accent);padding:14px;border-radius:10px;margin:10px 0 16px}.source{font-size:16px;border-left:0;border:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid var(--line);background:white;color:var(--ink);text-align:left;padding:13px;border-radius:13px;cursor:pointer;font:inherit}.choice:hover{background:var(--soft)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice,.chunk{border:1px solid var(--line);background:white;color:var(--ink);text-align:left;padding:13px;border-radius:13px;cursor:pointer;font:inherit}.choice:hover,.chunk:hover{background:var(--soft)}.chunk.selected{background:var(--accent);color:#fff}
 button{border:0;border-radius:13px;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:var(--soft);color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}
 input,textarea{width:100%;border:1px solid #bdcdd2;border-radius:13px;padding:12px;font:inherit;background:white}textarea{min-height:120px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
 .feedback{margin-top:14px;padding:13px;border-radius:13px;line-height:1.5}.good{background:#e8f4ed;color:var(--good)}.bad{background:#faecec;color:var(--bad)}.hint{background:#fff7df;color:var(--hint)}
 .hidden{display:none!important}.namegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.result{font-size:46px;font-weight:850;color:var(--accent);margin:6px 0}
+.build{min-height:65px;border:2px dashed #b8cbd0;border-radius:14px;padding:13px;margin:12px 0;background:#fbfdfd;line-height:1.6}.analysis{margin-top:14px}.openingline{padding:8px 0;border-bottom:1px solid var(--line)}
 @media(max-width:620px){.stats{grid-template-columns:1fr 1fr}.grid,.namegrid{grid-template-columns:1fr}.wrap{padding:10px}.hero,.panel{padding:17px}}
 </style></head>
 <body><div class="wrap">
-<section class="hero">
-<h1>🌧️ Sentence Opening Showdown</h1>
-<p class="muted">Vary how sentences begin to create smoother, more engaging descriptive writing.</p>
-<div class="stats"><div class="stat">Player<b id="ps">—</b></div><div class="stat">Score<b id="sc">0</b></div><div class="stat">Streak<b id="st">0</b></div><div class="stat">Level<b id="lv">1</b></div></div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-</section>
+<section class="hero"><h1>🌧️ Sentence Opening Showdown</h1><p class="muted">Recognise → Construct → Apply → Transfer</p>
+<div class="stats"><div class="stat">Player<b id="ps">—</b></div><div class="stat">Score<b id="sc">0</b></div><div class="stat">Streak<b id="st">0</b></div><div class="stat">Level<b id="lv">1</b></div></div><div class="progress"><div class="bar" id="bar"></div></div></section>
 
-<section class="panel" id="start">
-<h2>Ready?</h2><p class="muted">Complete three levels: identify openings, transform sentences, then improve a whole paragraph.</p>
-<div class="namegrid"><label>Name<input id="name" placeholder="Your name"></label><label>Class<input id="cls" placeholder="e.g. 3E1"></label></div>
-<button class="primary" id="startBtn">Start Game →</button>
-</section>
+<section class="panel" id="start"><h2>Ready?</h2><p class="muted">Four levels will take you from identifying sentence openings to using them independently in a new text.</p>
+<div class="namegrid"><label>Name<input id="name" placeholder="Your name"></label><label>Class<input id="cls" placeholder="e.g. 3E1"></label></div><button class="primary" id="startBtn">Start →</button></section>
 
-<section class="panel hidden" id="one">
-<span class="level">LEVEL 1 · SPOT IT</span><h2>What kind of opening is this?</h2>
-<p class="small">These examples are separate from the text you will rewrite later.</p>
-<div class="original" id="q1"></div><div class="grid" id="opts"></div><div id="fb1"></div>
-<div class="actions"><button class="primary" id="next1" disabled>Next →</button></div>
-</section>
+<section class="panel hidden" id="one"><span class="level">LEVEL 1 · SPOT IT</span><h2>Identify the opening</h2><div class="original" id="q1"></div><div class="grid" id="opts"></div><div id="fb1"></div><div class="actions"><button class="primary" id="next1" disabled>Next →</button></div></section>
 
-<section class="panel hidden" id="two">
-<span class="level">LEVEL 2 · TRANSFORM IT</span><h2>Change the way it begins</h2>
-<div class="small">Original sentence</div><div class="original" id="q2"></div>
-<span class="level" id="challenge"></span><p id="instruction"></p>
-<textarea id="rewrite" placeholder="Rewrite the complete sentence here..."></textarea>
-<div class="actions"><button class="primary" id="check2">Check</button><button class="secondary" id="hint2">Hint</button><button class="primary" id="next2" disabled>Next →</button></div>
-<div id="fb2"></div>
-</section>
+<section class="panel hidden" id="two"><span class="level">LEVEL 2 · BUILD IT</span><h2>Construct a grammatically sound sentence</h2><p class="small">Click three chunks in the correct order. Some chunks are distractors.</p>
+<div class="original" id="goal"></div><div class="build" id="build">Your sentence will appear here.</div><div class="grid" id="chunks"></div>
+<div class="actions"><button class="primary" id="checkBuild">Check structure</button><button class="secondary" id="clearBuild">Clear</button><button class="primary" id="nextBuild" disabled>Next →</button></div><div id="fbBuild"></div></section>
 
-<section class="panel hidden" id="three">
-<span class="level">LEVEL 3 · BEAT THE PARAGRAPH</span><h2>A Rainy Walk Home</h2>
-<p class="muted">The paragraph below relies heavily on <b>The + noun</b>. Rewrite it using purposeful variety while keeping the main descriptive details.</p>
-<div class="source">The rain begins to fall as I make my way home after school. The dark clouds gather above the neighbourhood like a thick grey blanket. The heavy raindrops drum loudly against my umbrella. The cool wind brushes against my damp face. The puddles shimmer under the streetlights like tiny mirrors. The passing cars splash muddy water onto the pavement. The familiar smell of wet grass fills the evening air. The warm glow from my home welcomes me at the end of the street.</div>
-<div><span class="tag">WHERE / WHEN</span><span class="tag">ACTION (-ing)</span><span class="tag">HOW</span><span class="tag">QUALITY</span><span class="tag">SENSE FIRST</span><span class="tag">IMAGE FIRST</span></div>
-<p class="small"><b>Boss rules:</b> Write about 8 complete sentences. Do not repeatedly begin with “The”. Use at least 4 noticeably different opening patterns.</p><p class="small">The checker recognises many common patterns, but writing has more than one correct answer. If your sentence is grammatical and purposeful, discuss unusual alternatives with your teacher.</p>
-<textarea id="boss" style="min-height:250px" placeholder="Write your improved paragraph here..."></textarea>
-<div class="actions"><button class="primary" id="bossBtn">Check My Paragraph</button><button class="secondary" id="bossHint">Show checklist</button></div><div id="fb3"></div>
-</section>
+<section class="panel hidden" id="three"><span class="level">LEVEL 3 · TRANSFORM IT</span><h2>A Rainy Walk Home</h2><p class="small">Now apply the structure yourself. Only three sentences from the practice text are used here.</p>
+<div class="original" id="q3"></div><span class="level" id="challenge"></span><p id="inst3"></p><textarea id="rewrite" placeholder="Rewrite the sentence..."></textarea>
+<div class="actions"><button class="primary" id="submit3">Compare</button><button class="secondary" id="hint3">Hint</button><button class="primary" id="next3" disabled>Next →</button></div><div id="fb3"></div></section>
 
-<section class="panel hidden" id="results">
-<span class="level">MISSION COMPLETE</span><h2 id="congrats"></h2><div class="result" id="final"></div><p id="rank"></p><div id="badges"></div>
-<p class="muted" id="reflection"></p><div class="actions"><button class="primary" id="replay">Play Again</button></div>
-</section>
+<section class="panel hidden" id="four"><span class="level">LEVEL 4 · NEW MISSION</span><h2>The School Canteen at Recess</h2>
+<p class="muted">This is an unseen paragraph. Improve it independently by varying the sentence openings.</p>
+<div class="source">The bell rings and students rush towards the canteen. The long queues stretch across the crowded space. The stallholders call out to students waiting for their food. The smell of fried noodles fills the warm air. The metal spoons clatter against bowls and plates. The students squeeze between tables looking for empty seats. The lively conversations echo around the canteen. The final bell sends everyone hurrying back to class.</div>
+<p><span class="tag">WHERE / WHEN</span><span class="tag">ACTION (-ing)</span><span class="tag">ADVERBIAL</span><span class="tag">ADJECTIVE</span><span class="tag">SENSE FIRST</span><span class="tag">IMAGE FIRST</span></p>
+<textarea id="finalText" style="min-height:250px" placeholder="Rewrite the paragraph here..."></textarea>
+<div class="actions"><button class="primary" id="analyse">Analyse my openings</button><button class="secondary" id="checklist">Self-check</button><button class="primary hidden" id="finishBtn">Finish Game</button></div><div id="finalFb"></div><div class="analysis" id="analysis"></div></section>
+
+<section class="panel hidden" id="results"><span class="level">MISSION COMPLETE</span><h2 id="congrats"></h2><div class="result" id="finalScore"></div><p id="rank"></p>
+<p class="muted">The website checks objective structures and opening variety. It does not pretend to judge every free-writing sentence for meaning or grammar. Read your final paragraph aloud and use your teacher's feedback for the final judgement.</p>
+<div class="actions"><button class="primary" id="replay">Play Again</button></div></section>
 </div>
 <script>
+const $=x=>document.getElementById(x);let score=0,streak=0,i1=0,i2=0,i3=0,locked=false,selected=[];
 const spot=[
-["Without warning, the lights went out.","Adverbial phrase"],
-["Exhausted but relieved, Maya dropped into the chair.","Adjective phrase"],
-["Racing across the field, Amir waved to his teammates.","-ing phrase"],
-["Like a silver ribbon, the river curved through the valley.","Imagery / simile"],
-["Beside the old gate, a stray cat waited quietly.","Prepositional phrase"],
-["Crunch! Dry leaves cracked beneath my shoes.","Sensory detail"]
-];
+["Without warning, the lights went out.","Adverbial phrase"],["Exhausted but relieved, Maya dropped into the chair.","Adjective phrase"],["Racing across the field, Amir waved to his teammates.","-ing phrase"],["Like a silver ribbon, the river curved through the valley.","Imagery / simile"],["Beside the old gate, a stray cat waited quietly.","Prepositional phrase"],["Crunch! Dry leaves cracked beneath my shoes.","Sensory detail"]];
 const labels=["Adverbial phrase","Adjective phrase","-ing phrase","Imagery / simile","Prepositional phrase","Sensory detail"];
+const builds=[
+{goal:"Build a sentence beginning with an -ing phrase.",correct:["Drumming loudly against my umbrella,","the heavy raindrops","create a steady rhythm."],wrong:["Drummed loudly against my umbrella,","my umbrella","while walking home."]},
+{goal:"Build a sentence beginning with an adjective phrase.",correct:["Cold and refreshing,","the evening breeze","brushes gently against my face."],wrong:["Coldly and refreshingly,","my damp face","brushing gently."]},
+{goal:"Build a sentence beginning with a prepositional phrase.",correct:["Under the glowing streetlights,","the puddles","shimmer like tiny mirrors."],wrong:["Glowing under streetlights,","tiny mirrors","shimmering the puddles."]},
+{goal:"Build a sentence beginning with imagery.",correct:["Like a dark curtain,","the storm clouds","spread across the evening sky."],wrong:["Darkly like curtain,","the evening sky","spreading storm clouds."]}];
 const transform=[
-{q:"The rain begins to fall as I make my way home after school.",type:"WHERE / WHEN",inst:"Begin by foregrounding time or setting.",starts:["after ","on ","as ","during ","outside ","along "],hint:"You could begin with “After school, ...”",model:"After school, rain begins to fall as I make my way home."},
-{q:"The dark clouds gather above the neighbourhood like a thick grey blanket.",type:"IMAGE FIRST",inst:"Begin with the comparison or visual image.",starts:["like ","as if ","as though "],hint:"Move the grey-blanket comparison to the front.",model:"Like a thick grey blanket, dark clouds gather above the neighbourhood."},
-{q:"The heavy raindrops drum loudly against my umbrella.",type:"ACTION (-ing)",inst:"Begin with an -ing action phrase.",starts:["drumming ","pounding ","beating ","tapping "],hint:"Turn “drum” into an -ing verb.",model:"Drumming loudly against my umbrella, the heavy raindrops create a steady rhythm."},
-{q:"The cool wind brushes against my damp face.",type:"SENSE FIRST",inst:"Begin with a detail that foregrounds touch.",starts:["cool ","cold ","chilly ","against "],hint:"What does your face feel before you identify the wind?",model:"Cool against my damp face, the wind brushes past me."},
-{q:"The puddles shimmer under the streetlights like tiny mirrors.",type:"IMAGE FIRST",inst:"Begin with the simile.",starts:["like ","as if ","as though "],hint:"Move “like tiny mirrors” to the front.",model:"Like tiny mirrors, the puddles shimmer under the streetlights."},
-{q:"The familiar smell of wet grass fills the evening air.",type:"WHERE / SETTING",inst:"Begin with the surrounding place or atmosphere.",starts:["in ","through ","around ","across "],hint:"Try beginning with “In the evening air, ...”",model:"In the cool evening air, the familiar smell of wet grass surrounds me."}
-];
-let score=0,streak=0,i1=0,i2=0,player="Player",locked=false;
-const $=x=>document.getElementById(x);
-function show(x){["start","one","two","three","results"].forEach(y=>$(y).classList.add("hidden"));$(x).classList.remove("hidden")}
+{q:"The rain begins to fall as I make my way home after school.",type:"WHERE / WHEN",hint:"Foreground the time: After school, ...",model:"After school, rain begins to fall as I make my way home."},
+{q:"The cool wind brushes against my damp face.",type:"SENSE FIRST",hint:"Foreground touch: Cool against my damp face, ...",model:"Cool against my damp face, the wind brushes past me."},
+{q:"The familiar smell of wet grass fills the evening air.",type:"SETTING FIRST",hint:"Foreground the atmosphere: In the cool evening air, ...",model:"In the cool evening air, the familiar smell of wet grass surrounds me."}];
+function show(x){["start","one","two","three","four","results"].forEach(y=>$(y).classList.add("hidden"));$(x).classList.remove("hidden")}
 function update(l,p){$("sc").textContent=score;$("st").textContent=streak;$("lv").textContent=l;$("bar").style.width=p+"%"}
-function fb(el,kind,msg){el.className="feedback "+kind;el.innerHTML=msg}
-$("startBtn").addEventListener("click",()=>{player=$("name").value.trim()||"Player";$("ps").textContent=player.split(" ")[0];show("one");render1();update(1,4)});
-function render1(){locked=false;$("q1").textContent=spot[i1][0];$("opts").innerHTML="";$("fb1").innerHTML="";$("next1").disabled=true;
-labels.slice().sort(()=>Math.random()-.5).forEach(label=>{let b=document.createElement("button");b.className="choice";b.textContent=label;b.addEventListener("click",()=>answer1(label));$("opts").appendChild(b)})}
-function answer1(label){if(locked)return;locked=true;let correct=spot[i1][1];if(label===correct){score+=10;streak++;fb($("fb1"),"good","✓ Correct. Notice what the writer has deliberately placed before the main subject.");}else{streak=0;fb($("fb1"),"bad","Not this time. The opening is <b>"+correct+"</b>. Look at the words before the main subject.");}$("next1").disabled=false;update(1,5+(i1+1)*5)}
-$("next1").addEventListener("click",()=>{i1++;if(i1<spot.length)render1();else{show("two");render2();update(2,40)}});
-function render2(){$("q2").textContent=transform[i2].q;$("challenge").textContent=transform[i2].type;$("instruction").textContent=transform[i2].inst;$("rewrite").value="";$("fb2").innerHTML="";$("next2").disabled=true;locked=false}
-$("hint2").addEventListener("click",()=>fb($("fb2"),"hint","💡 "+transform[i2].hint));
-$("check2").addEventListener("click",()=>{
-if(locked)return;
-let t=$("rewrite").value.trim(),r=transform[i2],low=t.toLowerCase();
-if(t.length<18){fb($("fb2"),"bad","<b>Incomplete response.</b> Keep the complete descriptive idea rather than writing only an opening.");return}
-if(!/[.!?]$/.test(t)){fb($("fb2"),"hint","<b>Nearly there.</b> Your rewrite needs suitable end punctuation.");return}
-if(low===r.q.toLowerCase()){fb($("fb2"),"bad","<b>No transformation yet.</b> Keep the meaning, but change what the reader encounters first.");return}
-
-let exact=r.starts.some(s=>low.startsWith(s));
-let plausible=false;
-if(r.type==="WHERE / WHEN" || r.type==="WHERE / SETTING") plausible=/^(before|after|during|while|when|as|at|in|on|under|beside|near|through|across|around|along|outside|inside)\b/.test(low);
-if(r.type==="IMAGE FIRST") plausible=/^(like|as if|as though|resembling|mirroring)\b/.test(low);
-if(r.type==="ACTION (-ing)") plausible=/^[a-z]+ing\b[^.!?]{0,60},/.test(low);
-if(r.type==="SENSE FIRST") plausible=/^(cold|cool|chilly|damp|wet|soft|sharp|icy|against|with)\b/.test(low);
-
-let awkward=false;
-if(/,\s*(the )?\w+\s+\1/i.test(t)) awkward=true;
-if((t.match(/,/g)||[]).length>3) awkward=true;
-if(t.split(/\s+/).length>34) awkward=true;
-
-if(exact || plausible){
-  score+= exact ? 15+Math.min(streak*2,8) : 12+Math.min(streak,5);
-  streak++;locked=true;$("next2").disabled=false;update(2,40+(i2+1)*6);
-  let quality=awkward
-    ? "<b>Correct opening type, but check the flow.</b> Your structure fits the challenge, though the sentence may be overloaded or awkward. Read it aloud and simplify where needed."
-    : "<b>Strong response.</b> Your opening fits the challenge and the sentence remains complete and natural.";
-  fb($("fb2"),"good","✓ "+quality+"<br><span class='small'><b>Compare with one possible version:</b> "+r.model+"</span>");
-}else{
-  streak=0;update(2,40+(i2+1)*6);
-  fb($("fb2"),"bad","<b>Good attempt, but the opening type does not yet match "+r.type+".</b> Your idea may still be valid writing, but this round is testing a specific technique.<br><span class='small'>"+r.hint+"</span>");
-}
-});
-$("next2").addEventListener("click",()=>{i2++;if(i2<transform.length)render2();else{show("three");update(3,82)}});
-$("bossHint").addEventListener("click",()=>fb($("fb3"),"hint","Checklist: ✓ about 8 complete sentences &nbsp; ✓ original descriptive details retained &nbsp; ✓ fewer “The + noun” openings &nbsp; ✓ at least 4 different opening patterns &nbsp; ✓ openings sound natural"));
-$("bossBtn").addEventListener("click",()=>{
-let t=$("boss").value.trim();
-let sentences=t.match(/[^.!?]+[.!?]+/g)||[];
-if(sentences.length<7){fb($("fb3"),"bad","<b>Paragraph incomplete.</b> Aim for about eight complete sentences so the original descriptive progression is retained.");return}
-
-let clean=sentences.map(s=>s.trim());
-let theCount=clean.filter(s=>/^the\b/i.test(s)).length;
-let starts=clean.map(s=>s.toLowerCase().replace(/^[“"']+/,"").split(/\s+/).slice(0,2).join(" "));
-let duplicatePairs=[];
-for(let i=1;i<starts.length;i++) if(starts[i]===starts[i-1]) duplicatePairs.push(i+1);
-
-let categories=new Set();
-clean.forEach(s=>{
- let low=s.toLowerCase();
- if(/^(before|after|during|while|when|at|in|on|under|beside|near|through|across|around|along|outside|inside)\b/.test(low)) categories.add("setting/time");
- if(/^[a-z]+ing\b[^.!?]{0,60},/.test(low)) categories.add("-ing action");
- if(/^(like|as if|as though|resembling)\b/.test(low)) categories.add("imagery");
- if(/^(smoothly|gently|suddenly|quietly|loudly|slowly|quickly|softly)\b/.test(low)) categories.add("adverbial");
- if(/^(cold|cool|chilly|damp|wet|dark|warm|heavy|familiar|bright|soft|sharp|icy)\b[^.!?]{0,45},/.test(low)) categories.add("quality/sense");
-});
-let notes=[];
-if(theCount>3) notes.push("You still begin <b>"+theCount+"</b> sentences with <i>The</i>. Reshape several of these openings.");
-if(duplicatePairs.length) notes.push("Sentences <b>"+duplicatePairs.join(", ")+"</b> begin very similarly to the sentence before them.");
-if(categories.size<3) notes.push("I can detect only <b>"+categories.size+"</b> clearly different opening patterns. Aim for at least 4.");
-if(notes.length){
- fb($("fb3"),"hint","<b>Your paragraph is developing, but revise before finishing.</b><br>• "+notes.join("<br>• ")+"<br><span class='small'>Remember: variety should sound natural, not forced.</span>");
- return;
-}
-score+=40;update(3,100);
-fb($("fb3"),"good","✓ <b>Boss challenge cleared.</b> You reduced repetitive openings and used several recognisably different patterns. The final judgement is still yours: read the paragraph aloud and check that each variation improves the flow.");
-setTimeout(finish,1100);
-});
-function finish(){show("results");$("final").textContent=score+" points";$("congrats").textContent="Well done, "+player+"!";let title=score>=180?"Sentence Architect":score>=140?"Opening Expert":"Variety Builder";$("rank").innerHTML="Rank: <b>"+title+"</b>";$("badges").innerHTML="<span class='tag'>🔎 Spotter</span><span class='tag'>✍️ Transformer</span><span class='tag'>🏆 Paragraph Boss</span>";$("reflection").textContent="Strong writers do not vary openings just to avoid repetition. They choose what to place first so that attention, rhythm and imagery are controlled deliberately."}
-$("replay").addEventListener("click",()=>{score=0;streak=0;i1=0;i2=0;$("boss").value="";$("fb3").innerHTML="";show("start");$("ps").textContent="—";update(1,0)});
+function fb(el,k,m){el.className="feedback "+k;el.innerHTML=m}
+$("startBtn").onclick=()=>{$("ps").textContent=($("name").value.trim()||"Player").split(" ")[0];show("one");render1();update(1,3)};
+function render1(){locked=false;$("q1").textContent=spot[i1][0];$("opts").innerHTML="";$("fb1").innerHTML="";$("next1").disabled=true;labels.slice().sort(()=>Math.random()-.5).forEach(l=>{let b=document.createElement("button");b.className="choice";b.textContent=l;b.onclick=()=>{if(locked)return;locked=true;if(l===spot[i1][1]){score+=10;streak++;fb($("fb1"),"good","✓ Correct.");}else{streak=0;fb($("fb1"),"bad","The correct answer is <b>"+spot[i1][1]+"</b>.");}$("next1").disabled=false;update(1,5+i1*4)};$("opts").appendChild(b)})}
+$("next1").onclick=()=>{if(++i1<spot.length)render1();else{show("two");renderBuild();update(2,30)}};
+function renderBuild(){selected=[];$("goal").textContent=builds[i2].goal;$("build").textContent="Your sentence will appear here.";$("chunks").innerHTML="";$("fbBuild").innerHTML="";$("nextBuild").disabled=true;let all=[...builds[i2].correct,...builds[i2].wrong].sort(()=>Math.random()-.5);all.forEach(c=>{let b=document.createElement("button");b.className="chunk";b.textContent=c;b.onclick=()=>{if(selected.includes(c))return;selected.push(c);b.classList.add("selected");$("build").textContent=selected.join(" ")};$("chunks").appendChild(b)})}
+$("clearBuild").onclick=renderBuild;
+$("checkBuild").onclick=()=>{let r=builds[i2];if(selected.length!==3){fb($("fbBuild"),"hint","Choose exactly three chunks.");return}if(JSON.stringify(selected)===JSON.stringify(r.correct)){score+=15;streak++;fb($("fbBuild"),"good","✓ Correct. The opening is grammatical and logically connects to the subject.");$("nextBuild").disabled=false}else{streak=0;fb($("fbBuild"),"bad","Not yet. Check both <b>grammar</b> and <b>meaning</b>. The introductory phrase must connect logically to the subject that follows.")}update(2,32+i2*7)};
+$("nextBuild").onclick=()=>{if(++i2<builds.length)renderBuild();else{show("three");render3();update(3,60)}};
+function render3(){$("q3").textContent=transform[i3].q;$("challenge").textContent=transform[i3].type;$("inst3").textContent="Keep the original idea, but change what the reader encounters first.";$("rewrite").value="";$("fb3").innerHTML="";$("next3").disabled=true}
+$("hint3").onclick=()=>fb($("fb3"),"hint","💡 "+transform[i3].hint);
+$("submit3").onclick=()=>{let t=$("rewrite").value.trim();if(t.length<20){fb($("fb3"),"bad","Write a complete sentence before comparing.");return}score+=8;$("next3").disabled=false;fb($("fb3"),"hint","<b>Now compare rather than relying on an automatic grammar mark.</b><br>Your version: "+t+"<br><br><b>One possible version:</b> "+transform[i3].model+"<br><br>Ask yourself: Is my sentence complete? Does the opening connect logically to the subject? Have I kept the original meaning? Does it sound natural?");update(3,63+i3*6)};
+$("next3").onclick=()=>{if(++i3<transform.length)render3();else{show("four");update(4,82)}};
+$("checklist").onclick=()=>fb($("finalFb"),"hint","<b>Self-check:</b><br>✓ About 8 complete sentences<br>✓ Main descriptive ideas retained<br>✓ At least 4 different opening patterns<br>✓ No unnecessary repetition of “The + noun”<br>✓ Every introductory phrase connects logically to its subject<br>✓ Read it aloud: does it sound natural?");
+$("analyse").onclick=()=>{let t=$("finalText").value.trim(),ss=t.match(/[^.!?]+[.!?]+/g)||[];if(ss.length<7){fb($("finalFb"),"bad","Write about eight complete sentences before analysing.");return}let out="<h3>Your sentence openings</h3>",the=0;ss.forEach((s,i)=>{let clean=s.trim(),words=clean.replace(/^[“"']+/,"").split(/\s+/),opening=words.slice(0,Math.min(5,words.length)).join(" ");if(/^the\b/i.test(clean))the++;out+="<div class='openingline'><b>"+(i+1)+".</b> "+opening+" …</div>"});$("analysis").innerHTML=out;let msg=the>3?"You still have <b>"+the+"</b> sentences beginning with “The”. Revise some before finishing.":"You have reduced the repeated “The + noun” pattern. Now use the self-check to judge grammar, meaning and effect.";fb($("finalFb"),the>3?"hint":"good",msg);$("finishBtn").classList.remove("hidden")};
+$("finishBtn").onclick=()=>{score+=30;show("results");update(4,100);$("congrats").textContent="Mission complete, "+$("ps").textContent+"!";$("finalScore").textContent=score+" points";$("rank").innerHTML="You progressed from <b>recognising</b> openings to <b>constructing</b>, <b>applying</b> and finally <b>transferring</b> the skill to an unseen text."};
+$("replay").onclick=()=>location.reload();
 </script></body></html>
